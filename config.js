@@ -9,8 +9,8 @@ export const SERVICE = {
 // The copy offered for download. "file" is the full address of the .apk; empty,
 // the page says that it is coming.
 export const GAME = {
-	version: "0.11.0",
+	version: "0.12.0",
 	date: "2026-12-22",
 	megabytes: 339,
-	file: "https://github.com/CarteSim23/boss-rusher-site/releases/download/v0.11.0/Boss_Rusher-0.11.0.apk",
+	file: "https://github.com/CarteSim23/boss-rusher-site/releases/download/v0.12.0/Boss_Rusher-0.12.0.apk",
 };
