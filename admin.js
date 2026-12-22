@@ -12,6 +12,7 @@ let place = "players";
 let search = "";
 let sort = "seen"; // As admin_players takes it: seen, joined, visits, time, renown.
 let offset = 0;
+let version = ""; // The opinions of one version of the game, or of all of them.
 let asked = 0; // Goes up at each search: a late answer to an older one is dropped.
 
 function el(tag, options = {}, ...children) {
@@ -33,6 +34,7 @@ const words = {
 	mfa_verification_failed: t("Wrong code, or too late: try the next one."),
 	mfa_challenge_expired: t("Wrong code, or too late: try the next one."),
 	session: t("Your session has ended. Sign in again."),
+	PGRST202: t("The database does not know this yet: run server/schema.sql again in its SQL editor."),
 	is_admin: t("An administrator is not deleted nor given a new password from here."),
 };
 const reason = (error) => words[error.message] ?? words.offline;
@@ -152,7 +154,7 @@ function frame() {
 		show();
 	} }, label);
 	main.replaceChildren(
-		el("div", { class: "bar" }, el("h1", {}, "Boss Rusher"), tab("players", t("Players")), tab("figures", t("Figures")),
+		el("div", { class: "bar" }, el("h1", {}, "Boss Rusher"), tab("players", t("Players")), tab("figures", t("Figures")), tab("opinions", t("Opinions")),
 			el("button", { type: "button", onclick: async () => {
 				await service.signOut();
 				gate();
@@ -161,7 +163,7 @@ function frame() {
 }
 
 function show() {
-	return place === "players" ? showPlayers() : showFigures();
+	return { players: showPlayers, figures: showFigures, opinions: showOpinions }[place]();
 }
 
 // Asks the service, then draws; a refusal takes the place of what was to come.
@@ -395,12 +397,63 @@ function showFigures() {
 					[...data.days].reverse().map((one) => el("tr", {}, el("td", {}, dayName(one.day)), [number(one.players), number(one.visits), duration(played(one)), duration(length(one)), number(one.daily), number(one.joined)].map((text) => el("td", { class: "number" }, text)))))),
 				el("p", { class: "small" }, t("A visit is the game opened; after half an hour away, the next one begins. Only the time with the game on the screen counts, and only players with an account. Days are UTC days."))),
 			el("section", { class: "block" }, el("h2", {}, t("Which bosses win")), bosses.length ? table([t("Boss"), [t("Fought by")], [t("Victories")], [t("Defeats")], t("Lost")], bosses.map((one) => el("tr", {},
-				el("td", {}, names.bosses[one.boss] ?? one.boss, el("span", { class: "under" }, names.worlds[one.boss.split("/")[0]] ?? "")),
+				bossCell(one.boss),
 				el("td", { class: "number" }, number(one.players)), el("td", { class: "number" }, number(one.victories)), el("td", { class: "number" }, number(one.defeats)),
 				el("td", {}, el("div", { class: "rate" }, el("span", {}, Math.round(one.lost * 100) + " %"), bar(one.lost)))))) : el("p", {}, t("Nothing yet."))),
 			el("section", { class: "block" }, el("h2", {}, t("How far players are")), Object.keys(worlds).length ? table([t("World"), t("Players per highest level")], inOrder(worlds).map((id) => el("tr", {}, el("td", {}, names.worlds[id] ?? id), el("td", {}, columns(worlds[id]))))) : el("p", {}, t("Nothing yet."))),
 			el("section", { class: "block" }, el("h2", {}, t("Versions installed")), el("dl", { class: "facts" }, Object.entries(data.versions).map(([version, count]) => el("div", {}, el("dt", {}, version || t("unknown")), el("dd", {}, number(count)))))),
 			el("p", { class: "small" }, t("Counted from what the phones send: good to balance the game, not a proof.")));
+	});
+}
+
+// Opinions -----------------------------------------------------------------------------
+
+// As the game's five buttons, from -2 to 2.
+const scores = [["− −", t("Very bad")], ["−", t("Bad")], ["− / +", t("So-so")], ["+", t("Good")], ["+ +", t("Very good")]];
+const modes = { fight: t("Fight"), pilgrimage: t("Pilgrimage"), rush: "Boss Rush", daily: t("Daily challenge"), trial: t("Debug mode") };
+
+// An average, always with its sign: "+0.8", "−1.2".
+function signed(value) {
+	if (value === null || value === undefined) return "—";
+	const rounded = Math.round(Number(value) * 10) / 10;
+	const text = Math.abs(rounded).toLocaleString(language, { minimumFractionDigits: 1 });
+	return (rounded < 0 ? "−" : rounded > 0 ? "+" : "") + text;
+}
+
+const bossCell = (boss) => el("td", {}, names.bosses[boss] ?? boss, el("span", { class: "under" }, names.worlds[boss.split("/")[0]] ?? ""));
+
+// How the answers share out, from the worst to the best, with their number.
+function spread(counts) {
+	return el("div", { class: "spread" }, counts.map((count, index) => {
+		if (!Number(count)) return null;
+		const part = el("i", { class: "score" + index, title: `${scores[index][1]} : ${number(count)}` }, number(count));
+		part.style.flexGrow = count;
+		return part;
+	}));
+}
+
+function showOpinions() {
+	draw("admin_opinions", { p_version: version }, (data) => {
+		const choice = el("select", { onchange: () => {
+			version = choice.value;
+			showOpinions();
+		} }, el("option", { value: "" }, t("All versions")), data.versions.map((one) => el("option", { value: one }, one || t("unknown"))));
+		choice.value = version;
+		const given = data.bosses.reduce((total, one) => total + Number(one.given), 0);
+		content.replaceChildren(
+			el("div", { class: "search" }, el("label", {}, t("Version"), choice)),
+			el("section", { class: "block" }, el("h2", {}, t("What players think of the bosses")),
+				el("p", {}, given === 1 ? t("1 opinion, the least liked boss first.") : t("{0} opinions, the least liked bosses first.", number(given))),
+				given ? [el("ul", { class: "legend" }, scores.map(([sign, label], index) => el("li", {}, el("i", { class: "score" + index }), `${sign}  ${label}`))),
+					table([t("Boss"), [t("Average")], t("Answers"), [t("Players")], [t("After a victory")], [t("After a defeat")]], data.bosses.map((one) => el("tr", {},
+						bossCell(one.boss), el("td", { class: "number strong" }, signed(one.average)), el("td", {}, spread(one.scores)), el("td", { class: "number" }, number(one.players)),
+						el("td", { class: "number" }, signed(one.after_victory)), el("td", { class: "number" }, signed(one.after_defeat)))))] : null,
+				el("p", { class: "small" }, t("From −2 to +2, asked on the result of each fight. A player who fights the same boss often can answer often."))),
+			data.last.length ? el("section", { class: "block" }, el("h2", {}, t("The latest answers")), table([t("Opinion"), t("Boss"), t("Player"), [t("Level")], t("Result"), t("Mode"), t("Class"), t("Version"), t("When")], data.last.map((one) => el("tr", {},
+				el("td", { class: "opinion" }, el("i", { class: "score" + (Number(one.score) + 2) }), scores[Number(one.score) + 2][0]), bossCell(one.boss),
+				el("td", {}, el("button", { type: "button", class: "link", onclick: () => openPlayer(one.user_id) }, one.name || t("No name yet"))),
+				el("td", { class: "number" }, number(one.level)), el("td", {}, one.won ? t("Victory") : t("Defeat")), el("td", {}, modes[one.mode] ?? one.mode),
+				el("td", {}, names.classes[one.class_id] ?? "—"), el("td", {}, one.game_version || "—"), el("td", { title: moment(one.given_at) }, ago(one.given_at)))))) : "");
 	});
 }
 
