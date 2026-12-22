@@ -46,7 +46,14 @@ export const NAMES = {
 			"endless_stair/stair_noon": "Noon-and-Midnight",
 			"endless_stair/stair_clockmaker": "The Backward Clockmaker",
 			"endless_stair/stair_weigher": "The Weigher",
-			"endless_stair/stair_digger": "The Gravedigger"
+			"endless_stair/stair_digger": "The Gravedigger",
+			"endless_stair/stair_teacher": "The Schoolmistress",
+			"endless_stair/stair_shadow": "The Shadow Showman",
+			"endless_stair/stair_brothers": "The Feuding Brothers",
+			"endless_stair/stair_tuner": "The Tuner",
+			"endless_stair/stair_potter": "The Potter",
+			"endless_stair/stair_tamer": "The Tamer",
+			"endless_stair/stair_surveyor": "The Surveyor"
 		},
 		"classes": {
 			"melee": "The Berserker",
@@ -100,7 +107,14 @@ export const NAMES = {
 			"endless_stair/stair_noon": "Midi-Minuit",
 			"endless_stair/stair_clockmaker": "L’Horlogère à rebours",
 			"endless_stair/stair_weigher": "La Peseuse",
-			"endless_stair/stair_digger": "Le Fossoyeur"
+			"endless_stair/stair_digger": "Le Fossoyeur",
+			"endless_stair/stair_teacher": "La Maîtresse",
+			"endless_stair/stair_shadow": "Le Montreur d’ombres",
+			"endless_stair/stair_brothers": "Les Frères ennemis",
+			"endless_stair/stair_tuner": "L’Accordeur",
+			"endless_stair/stair_potter": "La Potière",
+			"endless_stair/stair_tamer": "Le Dompteur",
+			"endless_stair/stair_surveyor": "L’Arpenteur"
 		},
 		"classes": {
 			"melee": "Le Berserker",
