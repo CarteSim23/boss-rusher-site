@@ -1,5 +1,6 @@
 // English is the source, French its table, as in the game. A page writes
-// data-text="English words"; a script calls t("English words with {0}", value).
+// data-text="English words", or has them inside an element marked data-text (to
+// read without a script); a script calls t("English words with {0}", value).
 
 const FR = {
 	// Download page.
@@ -19,11 +20,83 @@ const FR = {
 	"Your account and your data": "Ton compte et tes données",
 	"The account is optional. It keeps your progress online and brings it back on another phone.": "Le compte est facultatif. Il garde ta progression en ligne et la retrouve sur un autre téléphone.",
 	"What is kept: your email, your name in the game, your progress, when and how long you play, what you think of the bosses, the model of your phone and the version of the game. The other players only see your name and your results in the rankings. No advertising, nothing sold or shared.": "Ce qui est gardé : ton email, ton pseudo, ta progression, quand et combien de temps tu joues, ce que tu penses des boss, le modèle de ton téléphone et la version du jeu. Les autres joueurs ne voient que ton pseudo et tes résultats dans les classements. Aucune publicité, rien de vendu ni de partagé.",
-	"To delete it all: in the game, tap your name on the home screen, then “Delete my account”. If you no longer have the game, ask the person who gave you this address.": "Pour tout supprimer : dans le jeu, touche ton pseudo sur l’accueil, puis « Supprimer mon compte ». Si tu n’as plus le jeu, demande à la personne qui t’a donné cette adresse.",
 	"The Ash Colossus announces where it will strike": "Le Colosse des Cendres annonce où il va frapper",
 	"The Stag of the First Days": "Le Cerf des Premiers Jours",
 	"The Sovereign of the Sanctuary": "Le Souverain du Sanctuaire",
 	"The Faceless Pharaoh": "Le Pharaon sans Visage",
+	// Privacy policy and deletion of an account.
+	"Boss Rusher: privacy policy": "Boss Rusher : politique de confidentialité",
+	"Privacy policy": "Politique de confidentialité",
+	"Boss Rusher can be played without an account. Without one, the game sends nothing about you.": "Boss Rusher se joue sans compte. Sans compte, le jeu n’envoie rien sur toi.",
+	"Last change:": "Dernière modification :",
+	"The address to write to is not filled in yet: this page is not ready to be published.": "L’adresse de contact n’est pas encore remplie : cette page n’est pas prête à être publiée.",
+	"Who answers for your data": "Qui répond de tes données",
+	"The game Boss Rusher is made and run by:": "Le jeu Boss Rusher est fait et tenu par :",
+	"For any question about your data, write to:": "Pour toute question sur tes données, écris à :",
+	"Without an account": "Sans compte",
+	"Your progress, your settings and what you think of the bosses stay on your phone. If your phone makes backups, Android may keep a copy of your progress and settings in your own Google account.": "Ta progression, tes réglages et tes avis sur les boss restent sur ton téléphone. Si ton téléphone fait des sauvegardes, Android peut garder une copie de ta progression et de tes réglages dans ton propre compte Google.",
+	"The version downloaded from this site asks GitHub for updates when it opens: GitHub then sees your IP address, as any site does. The Play Store version is updated by Google.": "La version téléchargée depuis ce site demande ses mises à jour à GitHub en s’ouvrant : GitHub voit alors ton adresse IP, comme n’importe quel site. La version du Play Store est mise à jour par Google.",
+	"With an account": "Avec un compte",
+	"The account is optional. It brings your progress back on another phone and puts you in the rankings. Only an email and a password are needed to make one. Here is everything that is kept, and why.": "Le compte est facultatif. Il retrouve ta progression sur un autre téléphone et te fait entrer dans les classements. Il suffit d’un email et d’un mot de passe pour le créer. Voici tout ce qui est gardé, et pourquoi.",
+	"Your email and your password": "Ton email et ton mot de passe",
+	"To sign in. The password is stored scrambled: nobody can read it, not even the author of the game.": "Pour te connecter. Le mot de passe est enregistré brouillé : personne ne peut le lire, pas même l’auteur du jeu.",
+	"Your name in the game": "Ton pseudo",
+	"To show you in the rankings. The other players see it: choose one that does not say who you are.": "Pour t’afficher dans les classements. Les autres joueurs le voient : choisis-en un qui ne dit pas qui tu es.",
+	"Your progress": "Ta progression",
+	"Levels, fights, equipment and records, with the date and the model of your phone. The latest save and up to ten older ones are kept, to give one back if something is lost.": "Niveaux, combats, équipement et records, avec la date et le modèle de ton téléphone. La dernière sauvegarde et jusqu’à dix plus anciennes sont gardées, pour t’en rendre une si quelque chose se perd.",
+	"When and how long you play": "Quand et combien de temps tu joues",
+	"For each visit: the date, the time spent, the part of it in fights, the model of your phone and the version of the game. To see what players enjoy and where they stop. The detail is erased after 400 days, only the totals stay.": "Pour chaque connexion : la date, le temps passé, la part en combat, le modèle de ton téléphone et la version du jeu. Pour voir ce qui plaît et où les joueurs s’arrêtent. Le détail est effacé au bout de 400 jours, seuls les totaux restent.",
+	"Your daily challenges": "Tes défis du jour",
+	"Bosses beaten, time, class, place and renown, for the rankings.": "Boss vaincus, temps, classe, place et renommée, pour les classements.",
+	"What you think of the bosses": "Ce que tu penses des boss",
+	"The sign you tap after a fight, with the boss, the level, your class and the result. To correct the bosses. You never have to answer. What you answered before having an account is sent when you make one.": "Le signe que tu touches après un combat, avec le boss, le niveau, ta classe et le résultat. Pour corriger les boss. Tu n’es jamais obligé de répondre. Ce que tu as répondu avant d’avoir un compte est envoyé quand tu en crées un.",
+	"Your IP address and the kind of device": "Ton adresse IP et le type d’appareil",
+	"Noted by the host when you sign in, to protect the accounts.": "Notés par l’hébergeur quand tu te connectes, pour protéger les comptes.",
+	"Never collected: your position, your contacts, your photos, your microphone, an advertising identifier. There is no advertising, no tracker and nothing to buy.": "Jamais collectés : ta position, tes contacts, tes photos, ton micro, un identifiant publicitaire. Il n’y a ni publicité, ni traceur, ni rien à acheter.",
+	"The legal grounds: the account, the progress and the rankings are the service you ask for by making an account. The play time, the opinions and the technical logs rest on a legitimate interest, improving the game and protecting it; you may object to them.": "Les bases légales : le compte, la progression et les classements sont le service que tu demandes en créant un compte. Le temps de jeu, les avis et les journaux techniques reposent sur un intérêt légitime, améliorer le jeu et le protéger ; tu peux t’y opposer.",
+	"Who sees it": "Qui les voit",
+	"The other players: your name, your results in the daily challenge and your renown.": "Les autres joueurs : ton pseudo, tes résultats au défi du jour et ta renommée.",
+	"The author of the game: everything above except your password, through a console protected by a second code.": "L’auteur du jeu : tout ce qui précède sauf ton mot de passe, par une console protégée par un second code.",
+	"Supabase, which hosts the accounts on servers in Ireland, in the European Union. The company also works from outside the Union: its contract holds the standard clauses of the European Commission.": "Supabase, qui héberge les comptes sur des serveurs en Irlande, dans l’Union européenne. L’entreprise travaille aussi hors de l’Union : son contrat contient les clauses types de la Commission européenne.",
+	"GitHub, which hosts this site and the file of the game, and keeps the IP address of visitors for security.": "GitHub, qui héberge ce site et le fichier du jeu, et garde l’adresse IP des visiteurs par sécurité.",
+	"Nothing is sold, and nothing is given to anyone else unless the law demands it. This site sets no cookie and measures nothing.": "Rien n’est vendu, et rien n’est donné à qui que ce soit d’autre, sauf si la loi l’exige. Ce site ne pose aucun cookie et ne mesure rien.",
+	"How long it is kept": "Combien de temps",
+	"As long as your account exists. When it is deleted, everything above goes at once and for good: saves, name, play time, opinions, results and renown.": "Tant que ton compte existe. Quand il est supprimé, tout ce qui précède part aussitôt et pour de bon : sauvegardes, pseudo, temps de jeu, avis, résultats et renommée.",
+	"Two traces remain. The technical logs of the host erase themselves after a few days. And if the author deleted the account or gave you a new password, a line keeps the date and a random number, without your name nor your email.": "Deux traces restent. Les journaux techniques de l’hébergeur s’effacent d’eux-mêmes après quelques jours. Et si l’auteur a supprimé le compte ou t’a donné un nouveau mot de passe, une ligne garde la date et un numéro tiré au hasard, sans ton pseudo ni ton email.",
+	"The progress on your phone is not touched: uninstall the game to erase it.": "La progression sur ton téléphone n’est pas touchée : désinstalle le jeu pour l’effacer.",
+	"Delete your account": "Supprimer ton compte",
+	"In the game: tap your name on the home screen, then “Delete my account”.": "Dans le jeu : touche ton pseudo sur l’accueil, puis « Supprimer mon compte ».",
+	"Without the game:": "Sans le jeu :",
+	"delete your account from this site": "supprime ton compte depuis ce site",
+	"Your rights": "Tes droits",
+	"You may see your data, correct it, receive a copy, have it erased, limit its use or object to it. Write to the address above from the email of your account: you get an answer within a month.": "Tu peux voir tes données, les corriger, en recevoir une copie, les faire effacer, en limiter l’usage ou t’y opposer. Écris à l’adresse ci-dessus depuis l’email de ton compte : tu as une réponse sous un mois.",
+	"If the answer does not suit you, you may complain to the data protection authority of your country. In France:": "Si la réponse ne te convient pas, tu peux porter plainte auprès de l’autorité de protection des données de ton pays. En France :",
+	"Children": "Les enfants",
+	"The game is not made for children under 13. Under 15, ask a parent before making an account.": "Le jeu n’est pas fait pour les moins de 13 ans. Avant 15 ans, demande à un parent avant de créer un compte.",
+	"Safety": "Sécurité",
+	"Everything travels encrypted. An account only opens with its password, and nobody is ever shown another player’s save.": "Tout voyage chiffré. Un compte ne s’ouvre qu’avec son mot de passe, et personne ne voit jamais la sauvegarde d’un autre joueur.",
+	"Boss Rusher: delete your account": "Boss Rusher : supprimer ton compte",
+	"This deletes your account of the game Boss Rusher. You do not need the game: this page is enough.": "Cette page supprime ton compte du jeu Boss Rusher. Pas besoin du jeu : elle suffit.",
+	"Sign in to delete it": "Connecte-toi pour le supprimer",
+	"Nothing is deleted yet: the next step asks you to confirm.": "Rien n’est encore supprimé : l’étape suivante te demande de confirmer.",
+	"Delete this account?": "Supprimer ce compte ?",
+	"This cannot be undone.": "C’est définitif.",
+	"Delete everything online": "Tout supprimer en ligne",
+	"Keep my account": "Garder mon compte",
+	"Your account is deleted": "Ton compte est supprimé",
+	"Nothing of it is left online. If the game is still on your phone, you can go on playing without an account.": "Il n’en reste rien en ligne. Si le jeu est encore sur ton téléphone, tu peux continuer à jouer sans compte.",
+	"What is deleted": "Ce qui est supprimé",
+	"Your email, your name, your online saves, your play time, your results, your renown and what you thought of the bosses. At once and for good.": "Ton email, ton pseudo, tes sauvegardes en ligne, ton temps de jeu, tes résultats, ta renommée et tes avis sur les boss. Aussitôt et pour de bon.",
+	"What stays: the progress on your phone, until you uninstall the game, and the technical logs of the host, which erase themselves after a few days.": "Ce qui reste : la progression sur ton téléphone, jusqu’à ce que tu désinstalles le jeu, et les journaux techniques de l’hébergeur, qui s’effacent d’eux-mêmes après quelques jours.",
+	"Read the privacy policy": "Lire la politique de confidentialité",
+	"Forgotten password?": "Mot de passe oublié ?",
+	"Ask for the deletion from the email of your account, by writing to:": "Demande la suppression depuis l’email de ton compte, en écrivant à :",
+	"It is done within a month at the latest.": "C’est fait en un mois au plus tard.",
+	"Still have the game?": "Tu as encore le jeu ?",
+	"Delete my Boss Rusher account": "Supprimer mon compte Boss Rusher",
+	"progress saved on {0}": "progression sauvegardée le {0}",
+	"That did not work. Write to the address below: it will be done by hand.": "Cela n’a pas marché. Écris à l’adresse ci-dessous : ce sera fait à la main.",
+	"No answer came back. Sign in again: if the account no longer opens, it is deleted.": "Aucune réponse. Reconnecte-toi : si le compte ne s’ouvre plus, il est supprimé.",
 	// Console.
 	"Console": "Console",
 	"The online service is not set up yet: fill in site/config.js.": "Le service en ligne n’est pas encore réglé : remplis site/config.js.",
@@ -172,7 +245,10 @@ const FR = {
 	"When": "Quand",
 };
 
-export const language = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
+// The language of the browser, unless the address asks for one ("?lang=fr"), as
+// the game does with its own.
+export const asked = new URLSearchParams(location.search).get("lang");
+export const language = (asked || navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
 document.documentElement.lang = language;
 
 export function t(text, ...values) {
@@ -182,6 +258,6 @@ export function t(text, ...values) {
 }
 
 export function translatePage() {
-	for (const node of document.querySelectorAll("[data-text]")) node.textContent = t(node.dataset.text);
+	for (const node of document.querySelectorAll("[data-text]")) node.textContent = t(node.dataset.text || node.textContent);
 	for (const node of document.querySelectorAll("[data-alt]")) node.alt = t(node.dataset.alt);
 }

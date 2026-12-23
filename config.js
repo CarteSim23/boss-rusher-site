@@ -6,6 +6,14 @@ export const SERVICE = {
 	key: "sb_publishable_HN6jpSElvz4UFVXIjzlBeg_c4c5HCZb",
 };
 
+// Who answers for the game and for its players' data. Both are PUBLIC, shown on
+// privacy.html and delete-account.html, which are not to be published without them
+// (tools/update/update.sh refuses).
+export const CONTACT = {
+	name: "Carte_Sim23",
+	email: "carte.sim23.htk@gmail.com",
+};
+
 // The copy offered for download. "file" is the full address of the .apk; empty,
 // the page says that it is coming.
 export const GAME = {

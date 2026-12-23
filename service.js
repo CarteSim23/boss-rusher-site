@@ -1,5 +1,5 @@
-// The online service as the console sees it: signing in with a second factor,
-// and the admin_* functions of server/schema.sql. What a player may not do is
+// The online service as the site sees it: signing in, the console's second factor,
+// and the functions of server/schema.sql. What a player may not do is
 // refused over there; hiding this page protects nothing.
 
 import { SERVICE } from "./config.js";
@@ -8,10 +8,18 @@ const STORE = "boss-rusher-console";
 // Kept for this tab only: closing it signs out of this computer.
 let session = JSON.parse(sessionStorage.getItem(STORE) ?? "null");
 
+// Not even for this tab: the page that deletes an account.
+let remembers = true;
+export function keepNothing() {
+	remembers = false;
+	session = null;
+}
+
 export class Refused extends Error {}
 
 function keep(answer) {
 	session = answer && { access: answer.access_token, refresh: answer.refresh_token, expires: Date.now() + answer.expires_in * 1000 };
+	if (!remembers) return;
 	if (session) sessionStorage.setItem(STORE, JSON.stringify(session));
 	else sessionStorage.removeItem(STORE);
 }

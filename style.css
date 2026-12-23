@@ -46,6 +46,31 @@ ol li::marker { color: var(--gold); font-weight: 700; }
 	.shots figure:last-child { grid-column: 1 / -1; }
 }
 
+/* Privacy policy, deletion of an account */
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; }
+.reading { max-width: 780px; gap: clamp(2rem, 5vw, 2.75rem); }
+.reading header { display: grid; gap: .9rem; }
+.reading h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); }
+.reading h2 { font-size: 1.4rem; }
+.home { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; max-width: none; }
+.home a { min-height: 44px; display: flex; align-items: center; gap: .6rem; }
+.home a:first-child { font: 700 1.15rem Cinzel, serif; color: #f2e4c2; text-decoration: none; }
+.reading dl { margin: 0; display: grid; }
+.reading dl div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .25rem 1.5rem; padding: .8rem 0; border-top: 1px solid var(--line); }
+.reading dt { font-weight: 700; color: var(--gold-light); }
+.reading dd { margin: 0; }
+.reading ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; max-width: 62ch; }
+.reading li::marker { color: var(--gold); }
+.reading a[href^="mailto:"], #what { overflow-wrap: anywhere; }
+.reading .step { background: var(--panel); border: 1px solid var(--bronze); border-radius: 14px; padding: clamp(1.1rem, 4vw, 1.75rem); }
+.step h2:focus { outline: none; }
+.step form { display: grid; gap: .9rem; max-width: 420px; }
+.step form button { justify-self: start; }
+.choice { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 620px) {
+	.reading dl div { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Console */
 .console { max-width: 1240px; margin: 0 auto; padding: 1rem clamp(1rem, 3vw, 2rem) 3rem; font-size: 1.0625rem; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
