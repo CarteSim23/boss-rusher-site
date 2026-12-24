@@ -4,51 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Boss Rusher</title>
-<link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="site.js"></script>
+<!-- What every page of the first address holds since the game has its own domain name:
+     the same page there, in the language asked for (update.sh publish). -->
+<script>location.replace("https://bossrusher.com/" + location.pathname.split("/").pop() + location.search);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://bossrusher.com/"></noscript>
 </head>
-<body>
-<main class="page">
-	<header class="top">
-		<div>
-			<div class="name"><img src="images/emblem.png" width="84" height="84" alt=""><h1>Boss Rusher</h1></div>
-			<p class="lead" data-text="Four ruined worlds, one hunter, and guardians who hit hard. Your hero strikes alone; staying alive is up to you.">Four ruined worlds, one hunter, and guardians who hit hard. Your hero strikes alone; staying alive is up to you.</p>
-			<a class="download" id="download" data-text="Download coming soon" aria-disabled="true">Download coming soon</a>
-			<p class="small" id="about-file"></p>
-		</div>
-		<figure><img src="images/colossus.jpg" width="800" height="600" data-alt="The Ash Colossus announces where it will strike" alt=""><figcaption data-text="The Ash Colossus announces where it will strike"></figcaption></figure>
-	</header>
-	<div class="shots">
-		<figure><img src="images/sovereign.jpg" width="800" height="600" alt=""><figcaption data-text="The Sovereign of the Sanctuary"></figcaption></figure>
-		<figure><img src="images/stag.jpg" width="800" height="600" alt=""><figcaption data-text="The Stag of the First Days"></figcaption></figure>
-		<figure><img src="images/pharaoh.jpg" width="800" height="600" alt=""><figcaption data-text="The Faceless Pharaoh"></figcaption></figure>
-	</div>
-	<div class="columns">
-		<section>
-			<h2 data-text="Install it"></h2>
-			<p data-text="The game is not on the Play Store: Android asks a few more questions."></p>
-			<ol>
-				<li data-text="Open this page on your phone and download the file."></li>
-				<li data-text="Open the file. If Android refuses, allow your browser to install apps, then come back."></li>
-				<li data-text="For a new version, install it over the old one: your progress stays."></li>
-			</ol>
-			<p class="note" data-text="Do not uninstall the game without an account: the progress would go with it."></p>
-		</section>
-		<section>
-			<h2 data-text="This copy is a test"></h2>
-			<p data-text="A “Debug” button on the home screen lets you fight any boss at any level. Nothing done there counts."></p>
-			<p data-text="Tell us which boss is unfair, where you were lost and when you were bored."></p>
-		</section>
-	</div>
-	<section id="data">
-		<h2 data-text="Your account and your data"></h2>
-		<p data-text="The account is optional. It keeps your progress online and brings it back on another phone."></p>
-		<p data-text="What is kept: your email, your name in the game, your progress, when and how long you play, what you think of the bosses, the model of your phone and the version of the game. The other players only see your name and your results in the rankings. No advertising, nothing sold or shared."></p>
-		<p class="links"><a href="privacy.html" data-text="Privacy policy"></a><a href="delete-account.html" data-text="Delete your account"></a></p>
-	</section>
-</main>
-</body>
+<body><p><a href="https://bossrusher.com/">Boss Rusher</a></p></body>
 </html>

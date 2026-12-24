@@ -4,59 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
-<title data-text>Boss Rusher: delete your account</title>
-<link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="delete-account.js"></script>
+<title>Boss Rusher</title>
+<!-- What every page of the first address holds since the game has its own domain name:
+     the same page there, in the language asked for (update.sh publish). -->
+<script>location.replace("https://bossrusher.com/" + location.pathname.split("/").pop() + location.search);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://bossrusher.com/"></noscript>
 </head>
-<body>
-<main class="page reading">
-	<header>
-		<p class="home"><a href="index.html"><img src="images/emblem.png" width="44" height="44" alt="">Boss Rusher</a><a id="other-language" href="?lang=fr" lang="fr">Français</a></p>
-		<h1 data-text>Delete your account</h1>
-		<p class="lead" data-text>This deletes your account of the game Boss Rusher. You do not need the game: this page is enough.</p>
-		<p class="note" data-unset hidden data-text>The address to write to is not filled in yet: this page is not ready to be published.</p>
-	</header>
-	<section class="step" id="door">
-		<h2 data-text>Sign in to delete it</h2>
-		<form id="sign-in" method="post">
-			<label><span data-text>Email</span><input id="email" type="email" autocomplete="username" maxlength="200" required></label>
-			<label><span data-text>Password</span><input id="password" type="password" autocomplete="current-password" maxlength="72" required></label>
-			<p class="error" id="door-message" role="alert" hidden></p>
-			<button class="main" id="enter" data-text>Sign in</button>
-		</form>
-		<p class="small" data-text>Nothing is deleted yet: the next step asks you to confirm.</p>
-	</section>
-	<section class="step" id="sure" hidden>
-		<h2 tabindex="-1" data-text>Delete this account?</h2>
-		<p><strong id="who"></strong><br><span class="small" id="what"></span></p>
-		<p data-text>This cannot be undone.</p>
-		<div class="choice">
-			<button class="danger" id="erase" data-text>Delete everything online</button>
-			<button id="keep" data-text>Keep my account</button>
-		</div>
-	</section>
-	<section class="step" id="done" hidden>
-		<h2 tabindex="-1" data-text>Your account is deleted</h2>
-		<p data-text>Nothing of it is left online. If the game is still on your phone, you can go on playing without an account.</p>
-	</section>
-	<section>
-		<h2 data-text>What is deleted</h2>
-		<p data-text>Your email, your name, your online saves, your play time, your results, your renown and what you thought of the bosses. At once and for good.</p>
-		<p data-text>What stays: the progress on your phone, until you uninstall the game, and the technical logs of the host, which erase themselves after a few days.</p>
-		<p><a href="privacy.html" data-text>Read the privacy policy</a></p>
-	</section>
-	<section id="by-mail">
-		<h2 data-text>Forgotten password?</h2>
-		<p><span data-text>Ask for the deletion from the email of your account, by writing to:</span> <a data-contact="email" data-subject="Delete my Boss Rusher account"></a></p>
-		<p data-text>It is done within a month at the latest.</p>
-	</section>
-	<section>
-		<h2 data-text>Still have the game?</h2>
-		<p data-text>In the game: tap your name on the home screen, then “Delete my account”.</p>
-	</section>
-</main>
-</body>
+<body><p><a href="https://bossrusher.com/">Boss Rusher</a></p></body>
 </html>

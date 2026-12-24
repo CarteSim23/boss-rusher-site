@@ -4,15 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
-<title>Boss Rusher — Console</title>
-<link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="admin.js"></script>
+<title>Boss Rusher</title>
+<!-- What every page of the first address holds since the game has its own domain name:
+     the same page there, in the language asked for (update.sh publish). -->
+<script>location.replace("https://bossrusher.com/" + location.pathname.split("/").pop() + location.search);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://bossrusher.com/"></noscript>
 </head>
-<body>
-<main class="console" id="main"></main>
-<dialog id="player"></dialog>
-</body>
+<body><p><a href="https://bossrusher.com/">Boss Rusher</a></p></body>
 </html>
